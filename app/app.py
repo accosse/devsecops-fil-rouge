@@ -42,3 +42,4 @@ def import_menus():
 if __name__ == "__main__":
     init_db()
     app.run(host="0.0.0.0", port=5000, debug=False)
+FAKE_API_KEY = "sk_live_51H9xYz1234567890abcdef"
