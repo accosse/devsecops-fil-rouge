@@ -1,5 +1,1 @@
-# revoque le 01/12/2026
-1c6770d37c02ca233c8b7a65b332b5769fa35da6:.env:generic-api-key:2
-322a1b1c8da6de51dfb7f2a6929ea226f9e6ae5c:Dockerfile:generic-api-key:2
-322a1b1c8da6de51dfb7f2a6929ea226f9e6ae5c:app/app.py:generic-api-key:10
-322a1b1c8da6de51dfb7f2a6929ea226f9e6ae5c:infra/main.tf:generic-api-key:70
+5c23f4a88efacdbe5a5a4cc9fa49c9c6c60f3ab5:app/app.py:stripe-access-token:45

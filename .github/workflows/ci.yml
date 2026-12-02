@@ -1,4 +1,5 @@
-﻿name: CI SecOps
+﻿$yaml = @'
+name: CI SecOps
 
 on:
   pull_request:
@@ -22,13 +23,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Installation et exÃ©cution des tests
+      - name: Installation et exécution des tests
         run: |
           pip install -r app/requirements.txt pytest
           python -m pytest
 
   secrets:
-    name: DÃ©tection de secrets (Gitleaks)
+    name: Détection de secrets (Gitleaks)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout complet de l'historique
@@ -56,7 +57,7 @@ jobs:
             --severity ERROR --error /src/app
 
   sca:
-    name: Analyse des dÃ©pendances (Trivy)
+    name: Analyse des dépendances (Trivy)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout du code
@@ -67,3 +68,6 @@ jobs:
           docker run --rm -v "${{ github.workspace }}:/src" \
             aquasec/trivy:latest fs --scanners vuln \
             --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 /src/app
+'@
+
+[System.IO.File]::WriteAllText("$PWD\.github\workflows\ci.yml", $yaml, (New-Object System.Text.UTF8Encoding $false))
