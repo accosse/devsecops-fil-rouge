@@ -42,7 +42,8 @@ jobs:
       - name: Scan Gitleaks sur l historique
         run: |
           docker run --rm -v "${{ github.workspace }}:/repo" \
-            ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --verbose
+              ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --verbose \
+            --config /repo/.gitleaks.toml
 
   sast:
     name: Analyse statique (Semgrep)
