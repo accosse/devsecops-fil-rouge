@@ -38,8 +38,8 @@ jobs:
 
       - name: Scan Gitleaks sur l historique
         run: |
-          docker run --rm -v "${{ github.workspace }}:/repo" `
-            ghcr.io/gitleaks/gitleaks:v8.30.1 git -v /repo
+          docker run --rm -v "${{ github.workspace }}:/repo" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --verbose
 
   sast:
     name: Analyse statique (Semgrep)
@@ -50,9 +50,9 @@ jobs:
 
       - name: Scan Semgrep (bloquant sur ERROR)
         run: |
-          docker run --rm -v "${{ github.workspace }}:/src" `
-            semgrep/semgrep:latest semgrep scan `
-            --config p/python --config p/flask `
+          docker run --rm -v "${{ github.workspace }}:/src" \
+            semgrep/semgrep:latest semgrep scan \
+            --config p/python --config p/flask \
             --severity ERROR --error /src/app
 
   sca:
@@ -64,6 +64,6 @@ jobs:
 
       - name: Scan Trivy sur requirements.txt
         run: |
-          docker run --rm -v "${{ github.workspace }}:/src" `
-            aquasec/trivy:latest fs --scanners vuln `
+          docker run --rm -v "${{ github.workspace }}:/src" \
+            aquasec/trivy:latest fs --scanners vuln \
             --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 /src/app
