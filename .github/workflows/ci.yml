@@ -1,4 +1,4 @@
-name: CI SecOps
+﻿name: CI SecOps
 
 on:
   pull_request:
@@ -22,13 +22,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Installation et exécution des tests
+      - name: Installation et exÃ©cution des tests
         run: |
           pip install -r app/requirements.txt pytest
           python -m pytest
 
   secrets:
-    name: Détection de secrets (Gitleaks)
+    name: DÃ©tection de secrets (Gitleaks)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout complet de l'historique
@@ -39,7 +39,7 @@ jobs:
       - name: Scan Gitleaks sur l'historique
         run: |
           docker run --rm -v "${{ github.workspace }}:/repo" \
-            ghcr.io/gitleaks/gitleaks:v8.30.1 git -v --gitleaks-ignore-path=/repo/.gitleaksignore /repo
+            ghcr.io/gitleaks/gitleaks:v8.30.1 git -v /repo
 
   sast:
     name: Analyse statique (Semgrep)
@@ -56,7 +56,7 @@ jobs:
             --severity ERROR --error /src/app
 
   sca:
-    name: Analyse des dépendances (Trivy)
+    name: Analyse des dÃ©pendances (Trivy)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout du code
