@@ -1,0 +1,11 @@
+title = "gitleaks config - devsecops-fil-rouge"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Secrets pedagogiques des commits initiaux du template TP DevSecOps ESGI"
+commits = [
+  "1c6770d37c02ca233c8b7a65b332b5769fa35da6",
+  "322a1b1c8da6de51dfb7f2a6929ea226f9e6ae5c",
+]
